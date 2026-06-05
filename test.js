@@ -11,14 +11,15 @@ class Test {
 
 
         if (ballEl) {
-            wrapper.addEventListener("mousemove", (event) => {
+            // prevent touch from scrolling the page
+            wrapper.addEventListener("touchmove", (e) => { e.preventDefault() });
+            wrapper.addEventListener("pointermove", (event) => {
                 let ctm = svg.getScreenCTM().inverse();
                 let point = svg.createSVGPoint();
                 point.x = event.clientX;
                 point.y = event.clientY;
                 let localPt = point.matrixTransform(ctm);
                 ballEl.style.transform = `translate(${localPt.x}px,${localPt.y}px)`;
-                //ballEl.style.fill = `hsl(${Math.random() * 360}, 80%, 50%)`;
             });
         }
         else {
@@ -33,6 +34,5 @@ window.onload = () => {
     mainthing.appendChild(newthing);
     let test = new Test;
     test.moveCircle(newthing);
-    document.addEventListener("mousemove")
 }
 
